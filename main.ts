@@ -30,7 +30,7 @@ const CURVE_FEE = 0.0125; // protocol + creator fallback, both sides
 
 // --- entry signal -----------------------------------------------------------
 const WINDOW = 36; // slots of tape judged for entry
-const MIN_NET_SOL = 4; // net inflow over the window
+const MIN_NET_SOL = 4.5; // net inflow over the window (raised: demand stronger proof before risking capital)
 const MIN_BUYS = 8;
 const MIN_BUYERS = 8;
 const MAX_BUYER_SHARE = 0.45; // largest wallet's share of window buy SOL
@@ -55,7 +55,7 @@ const BUY_SLIP_BPS = 1200;
 // --- exits ------------------------------------------------------------------
 const STOP_LOSS = 0.15; // sell when close value <= cost * (1 - STOP_LOSS)
 const TRAIL_ARM = 0.2; // trailing stop arms at +25% on cost
-const TRAIL = 0.3; // then sell on a 22% fall from peak close value
+const TRAIL = 0.24; // then sell on a 24% fall from peak close value (tightened to lock in sprint gains sooner)
 const TAKE_PROFIT = 0.8; // sell half once at +60%
 const FADE_WINDOW = 15;
 const FADE_NET_SOL = -0.7; // net flow over the fade window that forces an exit
